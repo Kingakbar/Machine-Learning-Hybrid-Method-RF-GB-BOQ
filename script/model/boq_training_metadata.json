@@ -1,0 +1,56 @@
+{
+    "method": "Hybrid Knowledge Base + Random Forest + Gradient Boosting",
+    "version": "FINAL v2.4 (Index Reset Fix)",
+    "domain": "Tangki Timbun BBM 500 kL",
+    "n_tank_support": [
+        2,
+        3
+    ],
+    "total_items_knowledge": 57,
+    "total_rows_training": 1099,
+    "total_files": 5,
+    "features_used": [
+        "kat_norm",
+        "sub_norm",
+        "Satuan",
+        "material_norm",
+        "N_TANK",
+        "YEAR",
+        "uraian_len",
+        "is_global_satuan",
+        "satuan_area",
+        "satuan_length",
+        "satuan_count",
+        "satuan_weight"
+    ],
+    "log_transform": true,
+    "model_rf": {
+        "n_estimators": 300,
+        "max_depth": "unlimited"
+    },
+    "model_gb": {
+        "n_estimators": 500,
+        "learning_rate": 0.03,
+        "max_depth": 5,
+        "subsample": 0.8
+    },
+    "evaluation": {
+        "harga_satuan_rf_mape_cv": "14.3%",
+        "harga_satuan_gb_mape_cv": "15.7%",
+        "harga_satuan_ens_mape_holdout": "13.5%",
+        "volume_rf_mape_cv": "14.9%",
+        "volume_gb_mape_cv": "15.5%",
+        "volume_ens_mape_holdout": "20.1%"
+    },
+    "normalization": {
+        "kategori_map_size": 24,
+        "sub_kategori_map_size": 14,
+        "material_map_size": 48
+    },
+    "nan_fix": {
+        "build_features_fillna": true,
+        "safety_net_impute": true,
+        "cv_impute": true
+    },
+    "trained_at": "2026-05-26T07:39:45.979843"
+}

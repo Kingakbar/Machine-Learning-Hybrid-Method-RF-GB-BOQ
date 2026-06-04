@@ -1,0 +1,62 @@
+[2026-05-26 07:39:35] ======================================================================
+[2026-05-26 07:39:35] TRAINING STARTED – HYBRID BOQ ENGINE (VERSI FINAL v2.4)
+[2026-05-26 07:39:35] ======================================================================
+[2026-05-26 07:39:36] Loaded  BOQ_Balongan_2024_TemplateFixed_380items.xlsx      | rows= 380 | tangki=3 | tahun=2024
+[2026-05-26 07:39:36] Loaded  BOQ_Duri_2023_3Tangki_TrainingData.xlsx            | rows= 142 | tangki=3 | tahun=2023
+[2026-05-26 07:39:36] Loaded  BOQ_Meulaboh_2022_2Tangki_TrainingData.xlsx        | rows= 100 | tangki=2 | tahun=2022
+[2026-05-26 07:39:36] Loaded  BOQ_Rokan_2021_2Tangki_TrainingData.xlsx           | rows= 100 | tangki=2 | tahun=2021
+[2026-05-26 07:39:36] Loaded  BOQ_TanjungUban_2025_3Tangki_TrainingData.xlsx     | rows= 380 | tangki=3 | tahun=2025
+[2026-05-26 07:39:36] TOTAL RAW ROWS : 1102
+[2026-05-26 07:39:36] TOTAL FILES    : 5
+[2026-05-26 07:39:36] Kategori unik   :  12 → setelah norm:  10
+[2026-05-26 07:39:36] Sub Kategori    :  10 → setelah norm:  10
+[2026-05-26 07:39:36] Material Utama  :  10 → setelah norm:  10
+[2026-05-26 07:39:36] Rows sebelum cleaning : 1102
+[2026-05-26 07:39:36] Rows sesudah cleaning : 1099
+[2026-05-26 07:39:36] Rows dihapus          : 3
+[2026-05-26 07:39:36] Harga Satuan (Rp): MIN=          4,000 | MEDIAN=      1,260,000 | MAX=     78,750,000
+[2026-05-26 07:39:36] NaN tersisa di df  : {'N_TANK': 0, 'YEAR': 0, 'Satuan': 0}
+[2026-05-26 07:39:36] Knowledge items terbentuk: 57
+[2026-05-26 07:39:36] Total NaN di X setelah build_features(): 0
+[2026-05-26 07:39:36] Training samples : 879
+[2026-05-26 07:39:36] Testing  samples : 220
+[2026-05-26 07:39:36] Fitur digunakan  : ['kat_norm', 'sub_norm', 'Satuan', 'material_norm', 'N_TANK', 'YEAR', 'uraian_len', 'is_global_satuan', 'satuan_area', 'satuan_length', 'satuan_count', 'satuan_weight']
+[2026-05-26 07:39:36] Melatih model... (sabar sebentar)
+[2026-05-26 07:39:37]   rf_vol selesai
+[2026-05-26 07:39:37]   gb_vol selesai
+[2026-05-26 07:39:38]   rf_prc selesai
+[2026-05-26 07:39:38]   gb_prc selesai
+[2026-05-26 07:39:38] ──────────────────────────────────────────────────────────────────────
+[2026-05-26 07:39:38] EVALUASI MODEL (hold-out 20%)
+[2026-05-26 07:39:38] ──────────────────────────────────────────────────────────────────────
+[2026-05-26 07:39:38] [ VOLUME ]
+[2026-05-26 07:39:38]   Volume – Random Forest                   | MAE=         236.60 | MAPE=  20.4%
+[2026-05-26 07:39:38]   Volume – Gradient Boosting               | MAE=         232.71 | MAPE=  20.0%
+[2026-05-26 07:39:38]   Volume – Ensemble (RF+GB)/2              | MAE=         234.60 | MAPE=  20.1%
+[2026-05-26 07:39:38] [ HARGA SATUAN (Rp) ]
+[2026-05-26 07:39:38]   Harga  – Random Forest                   | MAE=     322,064.71 | MAPE=  12.8%
+[2026-05-26 07:39:38]   Harga  – Gradient Boosting               | MAE=     360,152.81 | MAPE=  14.4%
+[2026-05-26 07:39:38]   Harga  – Ensemble (RF+GB)/2              | MAE=     335,671.90 | MAPE=  13.5%
+[2026-05-26 07:39:38] ──────────────────────────────────────────────────────────────────────
+[2026-05-26 07:39:38] CROSS-VALIDATION 5-FOLD (MAPE)
+[2026-05-26 07:39:38] ──────────────────────────────────────────────────────────────────────
+[2026-05-26 07:39:45]   Harga RF  CV-MAPE : 14.3% ± 2.2%
+[2026-05-26 07:39:45]   Harga GB  CV-MAPE : 15.7% ± 2.1%
+[2026-05-26 07:39:45]   Volume RF CV-MAPE : 14.9% ± 3.4%
+[2026-05-26 07:39:45]   Volume GB CV-MAPE : 15.5% ± 3.3%
+[2026-05-26 07:39:45] Knowledge items final: 57
+[2026-05-26 07:39:45]   Coverage 1 proyek : 0 items
+[2026-05-26 07:39:45]   Coverage 2+ proyek: 57 items
+[2026-05-26 07:39:45] ──────────────────────────────────────────────────────────────────────
+[2026-05-26 07:39:45] ARTEFAK YANG DISIMPAN:
+[2026-05-26 07:39:45]   model/boq_knowledge_base.pkl                  (    8.5 KB)
+[2026-05-26 07:39:45]   model/encoders.pkl                            (    1.6 KB)
+[2026-05-26 07:39:45]   model/label_maps.pkl                          (    2.0 KB)
+[2026-05-26 07:39:45]   model/rf_volume.pkl                           ( 2694.9 KB)
+[2026-05-26 07:39:45]   model/gb_volume.pkl                           ( 2045.9 KB)
+[2026-05-26 07:39:45]   model/rf_price.pkl                            ( 5196.9 KB)
+[2026-05-26 07:39:45]   model/gb_price.pkl                            ( 2072.6 KB)
+[2026-05-26 07:39:45]   model/boq_training_metadata.json              (    1.5 KB)
+[2026-05-26 07:39:45] ======================================================================
+[2026-05-26 07:39:45] TRAINING SELESAI – HYBRID BOQ ENGINE (VERSI FINAL v2.4)
+[2026-05-26 07:39:45] ======================================================================
